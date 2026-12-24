@@ -24,13 +24,13 @@ erd: {
     ["A", "And property PA14? It has no staff. The floor just ends here!"],
     ["M", "[[Chasm trap]]: the model suggests a relationship but the [[pathway does not exist]]. Build a new road: [[add a direct relationship]], Branch offers Property."]
   ],
-  kj: { title: "钥匙放哪里", lines: [
-    ["一对一,放必填", "1:1: FK on the mandatory side, to avoid NULLs"],
-    ["一对多,放多边", "1:M: FK in the table on the many side"],
-    ["多对多,搭座桥", "M:N: bridge table holding both FKs"],
-    ["自己恋,换名叫", "Recursive: FK in the same table with a different name"],
-    ["扇子岔路多,重排就不错", "Fan trap: pathway is ambiguous, so restructure the relationships"],
-    ["断崖没有路,加线就能过", "Chasm trap: pathway does not exist, so add a direct relationship"]
+  kj: { title: "Must, many, bridge", lines: [
+    ["One to one: key on the must side", "1:1: FK on the mandatory side, to avoid NULLs"],
+    ["One to many: key with the many", "1:M: FK in the table on the many side"],
+    ["Many to many: build a bridge", "M:N: bridge table holding both FKs"],
+    ["Loves itself: same key, new name", "Recursive: FK in the same table with a different name"],
+    ["Fan: too many roads, so rearrange", "Fan trap: pathway is ambiguous, so restructure the relationships"],
+    ["Chasm: no road at all, so add one", "Chasm trap: pathway does not exist, so add a direct relationship"]
   ], en: "Fan = too many roads. Chasm = no road." },
   sims: ["trap", "fk"],
   quiz: [
@@ -58,11 +58,11 @@ eer: {
     ["A", "So a car that is a Sedan or an SUV, never both, and all cars must be one of them…"],
     ["M", "Disjoint and total. Read the words: 'no car can belong to more than one' gives you d. 'All cars must' gives you the double line. 'Some' would mean partial."]
   ],
-  kj: { title: "看重复,看遗漏", lines: [
-    ["看重复:d 分家,o 重叠", "Disjointness: d = disjoint (at most one subtype), o = overlapping (can be in more than one)"],
-    ["看遗漏:双线全,单线缺", "Completeness: double line = total (every row must be in a subtype), single line = partial"],
-    ["父装共同,子装独特", "Supertype holds common attributes, subtypes hold unique attributes"],
-    ["钥匙一把,父子同用", "Subtypes inherit the PK, so the child's key is both PK and FK"]
+  kj: { title: "Divide or overlap, all or some", lines: [
+    ["d divides, o overlaps", "Disjointness: d = disjoint (at most one subtype), o = overlapping (can be in more than one)"],
+    ["Double line: all must. Single line: only some", "Completeness: double line = total (every row must be in a subtype), single line = partial"],
+    ["Parent keeps the common, child keeps the special", "Supertype holds common attributes, subtypes hold unique attributes"],
+    ["One key, shared by parent and child", "Subtypes inherit the PK, so the child's key is both PK and FK"]
   ], en: "Double line = Duty: every parent row must have a child. Careful: d in the circle is Disjoint, not Double." },
   sims: ["eer"],
   quiz: [
@@ -78,29 +78,29 @@ eer: {
 },
 con: {
   t: "House rules", topic: "Integrity constraints", ev: "quiz",
-  hook: "The God of Cookery (食神) walks in and everybody must stand up: 必遇食神,起!",
+  hook: "The chef sings the five rules over breakfast: Really Delicious Eggs, Really Easy.",
   story: [
-    ["M", "House rules are pinned on this wall. Five of them. Imagine you must meet the 食神, so stand up: 必、遇、食、神、起."],
-    ["A", "必 is…"],
-    ["M", "必填, [[required data]]: a value must be there. `NOT NULL`."],
-    ["M", "遇 sounds like 域, [[domain]]: only legal values. `CHECK (gender IN ('M','F'))`. 食 sounds like 实体, [[entity integrity]]: the [[primary key]] is unique and never NULL."],
-    ["A", "神 is 参? Like 人参?"],
-    ["M", "Yes, 参照, [[referential integrity]]: a non-null FK must match a parent PK. And 起 is 企业, [[enterprise]] rules, the business rules. Those need [[triggers]], because CHECK can't look at other tables."],
+    ["M", "House rules are pinned on this wall. Five of them. The chef remembers them by breakfast: Really Delicious Eggs, Really Easy."],
+    ["A", "So Really is…"],
+    ["M", "[[Required data]]: a value must be there. `NOT NULL`."],
+    ["M", "Delicious is [[domain]]: only legal values. `CHECK (gender IN ('M','F'))`. Eggs is [[entity integrity]]: no two eggs are the same egg. The [[primary key]] is unique and never NULL."],
+    ["A", "There's a second Really. Won't I mix them up?"],
+    ["M", "Required comes first. The second one relates two tables: [[referential integrity]]. A non-null FK must match a parent PK. And Easy is [[enterprise]] rules, the business rules. Those need [[triggers]], because CHECK can't look at other tables."],
     ["A", "What if the boss resigns? The parent row is deleted, and I'm the child."],
     ["M", "Four choices. [[NO ACTION]]: refuse, he can't leave while you're here. [[CASCADE]]: you go with him. [[SET NULL]]: you stay with no boss. [[SET DEFAULT]]: you report to head office."]
   ],
-  kj: { title: "必遇食神,起!", lines: [
-    ["必(必填)", "Required data: NOT NULL"],
-    ["遇(域)", "Domain: CHECK, only legal values"],
-    ["食(实体)", "Entity integrity: PRIMARY KEY, unique and never NULL"],
-    ["神(参照)", "Referential integrity: FOREIGN KEY must match a parent PK"],
-    ["起(企业)", "Enterprise (business rules): triggers"],
-    ["老板走了:拒绝、跟走、空着、去总部", "NO ACTION, CASCADE, SET NULL, SET DEFAULT"]
+  kj: { title: "Really Delicious Eggs, Really Easy", lines: [
+    ["Really: Required", "Required data: NOT NULL"],
+    ["Delicious: Domain", "Domain: CHECK, only legal values"],
+    ["Eggs: Entity", "Entity integrity: PRIMARY KEY, unique and never NULL"],
+    ["Really again: Referential", "Referential integrity: FOREIGN KEY must match a parent PK"],
+    ["Easy: Enterprise", "Enterprise (business rules): triggers"],
+    ["Parent deleted? No Cats Nap Daily", "NO ACTION, CASCADE, SET NULL, SET DEFAULT"]
   ], en: "The four actions: No Cats Nap Daily = NO ACTION, CASCADE, NULL, DEFAULT." },
   sims: ["ref"],
   quiz: [
     ["'A staff member manages at most 100 properties.' Which tool enforces this?", ["A trigger", "CHECK", "NOT NULL", "UNIQUE"], "It has to count rows in another table. CHECK can't do that."],
-    ["Entity integrity means…", ["The primary key is unique and never NULL", "Every FK matches a parent PK", "Values come from a legal set", "Every column has a value"], "实体 = the row itself must be identifiable."],
+    ["Entity integrity means…", ["The primary key is unique and never NULL", "Every FK matches a parent PK", "Values come from a legal set", "Every column has a value"], "Entity = the row itself must be identifiable."],
     ["Which action rejects the delete if child rows still refer to the parent?", ["NO ACTION", "CASCADE", "SET NULL", "SET DEFAULT"], "It is also the default when you write nothing."],
     ["For ON DELETE SET DEFAULT to work, where must the DEFAULT be defined?", ["On the child table's FK column", "On the parent's PK", "On both tables", "Nowhere, SQL picks one"], "The child rows are the ones that get filled with the default."],
     ["When is SET NULL allowed?", ["Only if the FK column allows NULL", "Always", "Only on a primary key", "Only with a trigger"], "NOT NULL plus SET NULL contradict each other."]
@@ -121,13 +121,13 @@ sql: {
     ["M", "The staff row still exists, so star counts 1. `COUNT(column)` skips NULL and gives the true [[0]]."],
     ["M", "Last one. Subtotals: [[ROLLUP]] gives each level and a grand total. [[CUBE]] gives every combination."]
   ],
-  kj: { title: "先进货,后上菜", lines: [
-    ["从哪来,先筛选", "FROM (and JOIN), then WHERE filters rows"],
-    ["分好组,再筛选", "GROUP BY, then HAVING filters groups"],
-    ["最后才端上来", "SELECT, DISTINCT, ORDER BY run last"],
-    ["没有的也要看,LEFT JOIN 来帮忙", "'Including those with none' means LEFT JOIN + COUNT(child column)"],
-    ["ROLLUP 爬楼梯,CUBE 全排列", "ROLLUP: hierarchical subtotals and grand total. CUBE: every combination"]
-  ], en: "Run order: Few Workers Go Home Slightly Overtired = FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY." },
+  kj: { title: "Few Workers Go Home Slightly Overtired", lines: [
+    ["Few Workers", "FROM (and JOIN), then WHERE filters rows"],
+    ["Go Home", "GROUP BY, then HAVING filters groups"],
+    ["Slightly Overtired", "SELECT, DISTINCT, ORDER BY run last"],
+    ["Even the empty ones? LEFT JOIN", "'Including those with none' means LEFT JOIN + COUNT(child column)"],
+    ["ROLLUP climbs the stairs, CUBE tries every pair", "ROLLUP: hierarchical subtotals and grand total. CUBE: every combination"]
+  ], en: "That is the run order. You still write SELECT first." },
   sims: ["pars-order", "pars-left"],
   quiz: [
     ["Why is WHERE salary > AVG(salary) illegal?", ["Aggregates aren't allowed in WHERE; use a subquery", "AVG only works on text", "WHERE must come after GROUP BY", "It needs ORDER BY"], "WHERE runs before any grouping. Write WHERE salary > (SELECT AVG(salary) FROM Staff)."],
@@ -152,14 +152,14 @@ sp: {
     ["M", "Same skeleton every time. Name, parameters, AS, BEGIN. [[IF EXISTS]], do the query. ELSE, PRINT the error. END."],
     ["M", "And OUTPUT is said [[twice]]: once in CREATE, once in EXEC. Like the waiter and the chef both repeating your order."]
   ],
-  kj: { title: "三个 S,跑网络", lines: [
-    ["S 共享做法", "Share application logic: every client uses the same procedure, so results are consistent"],
-    ["S 遮住冰箱", "Shield schema details: users never touch the tables"],
-    ["S 保安把门", "Security: grant EXECUTE without permission on the tables"],
-    ["P 跑得快", "Performance: one compiled execution plan on the server"],
-    ["N 路不塞", "Less network traffic: one EXEC instead of many statements"],
-    ["名、参、AS、BEGIN;若存在,就查询;否则印,END 停", "Skeleton: name, parameters, AS, BEGIN, IF EXISTS … SELECT, ELSE PRINT, END"],
-    ["OUTPUT 喊两次", "OUTPUT is needed in both CREATE PROCEDURE and EXEC"]
+  kj: { title: "Smart Students Study Past Notes", lines: [
+    ["Smart: Share the recipe", "Share application logic: every client uses the same procedure, so results are consistent"],
+    ["Students: Shield the fridge", "Shield schema details: users never touch the tables"],
+    ["Study: Security at the door", "Security: grant EXECUTE without permission on the tables"],
+    ["Past: Plan is ready, so it's fast", "Performance: one compiled execution plan on the server"],
+    ["Notes: Network stays quiet", "Less network traffic: one EXEC instead of many statements"],
+    ["Name it, feed it, begin it; check it, else print it, end it", "Skeleton: name, parameters, AS, BEGIN, IF EXISTS … SELECT, ELSE PRINT, END"],
+    ["OUTPUT: say it twice", "OUTPUT is needed in both CREATE PROCEDURE and EXEC"]
   ], en: "SSS-PN: Share, Shield, Security, Performance, Network." },
   sims: ["pars-twin", "pars-out"],
   quiz: [
@@ -174,12 +174,12 @@ sp: {
 },
 trg: {
   t: "Sensor corridor", topic: "Triggers", ev: "sure",
-  hook: "An executioner chops first and reports to the king later (先斩后奏). Beside him, a mahjong auntie snatches your tile before it lands (截胡).",
+  hook: "An executioner chops first and reports to the king later. Beside him, a mahjong auntie snatches your tile before it lands.",
   story: [
     ["M", "Walk. See? The light switched on by itself. Nobody pressed anything. That's a [[trigger]]: it [[fires automatically]] on INSERT, UPDATE or DELETE."],
     ["A", "Can I call it with EXEC?"],
-    ["M", "Never. Two guards work here. The [[AFTER]] guard is 先斩后奏: the change happens first, then he checks. If it broke a rule, he must [[ROLLBACK]], which is expensive."],
-    ["M", "The [[INSTEAD OF]] guard is a mahjong auntie. 截胡! Your DELETE [[never runs]]. Her code runs in its place."],
+    ["M", "Never. Two guards work here. The [[AFTER]] guard acts first and asks later: the change happens first, then he checks. If it broke a rule, he must [[ROLLBACK]], which is expensive."],
+    ["M", "The [[INSTEAD OF]] guard is a mahjong auntie. Snatched! Your DELETE [[never runs]]. Her code runs in its place."],
     ["A", "What for?"],
     ["M", "[[Soft delete]]. Someone deletes a guest, and she sets status to In-active instead. The lecturer said something like this will be in the exam."],
     ["A", "How does she know which guest?"],
@@ -187,22 +187,22 @@ trg: {
     ["A", "So for soft delete the ID comes from…"],
     ["M", "`WHERE GuestID IN (SELECT GuestID FROM deleted)`. Use IN, because someone may delete five guests at once."]
   ],
-  kj: { title: "先斩后奏,半路截胡", lines: [
-    ["AFTER 先斩后奏", "AFTER: the change happens first, then the trigger runs; undo with ROLLBACK; tables only"],
-    ["INSTEAD 截胡不走", "INSTEAD OF: the original statement does not run; works on tables and views; one per action"],
-    ["插只有新", "INSERT: only inserted has rows"],
-    ["删只有旧", "DELETE: only deleted has rows"],
-    ["改呢新旧都有", "UPDATE: old rows in deleted, new rows in inserted"],
-    ["拦删除,改状态,ID 从 deleted 来", "Soft delete: INSTEAD OF DELETE, UPDATE status, WHERE ID IN (SELECT ID FROM deleted)"]
+  kj: { title: "AFTER acts first, INSTEAD intercepts", lines: [
+    ["AFTER: act first, ask later", "AFTER: the change happens first, then the trigger runs; undo with ROLLBACK; tables only"],
+    ["INSTEAD: snatched before it lands", "INSTEAD OF: the original statement does not run; works on tables and views; one per action"],
+    ["INSERT has only new", "INSERT: only inserted has rows"],
+    ["DELETE has only old", "DELETE: only deleted has rows"],
+    ["UPDATE has both, new and old", "UPDATE: old rows in deleted, new rows in inserted"],
+    ["Stop the delete, change the status, get the ID from deleted", "Soft delete: INSTEAD OF DELETE, UPDATE status, WHERE ID IN (SELECT ID FROM deleted)"]
   ], en: "inserted = in-coming (new). deleted = de-parting (old)." },
   sims: ["trg", "pars-soft", "pars-roll"],
   quiz: [
     ["'If a user attempts to delete a guest, set the status to In-active.' Which trigger?", ["INSTEAD OF DELETE", "AFTER DELETE", "AFTER UPDATE", "INSTEAD OF UPDATE"], "The delete must never happen, so intercept it."],
     ["In an UPDATE trigger, where is the new salary?", ["inserted", "deleted", "updated", "Staff only"], "There is no 'updated' table. An update is a delete plus an insert."],
     ["Which trigger type can be created on a view?", ["INSTEAD OF", "AFTER", "FOR", "Both types"], "AFTER (same as FOR) works on tables only."],
-    ["Why is ROLLBACK in an AFTER trigger expensive?", ["The data was already changed and must be changed back", "It locks the whole server", "It deletes the log file", "It recompiles the trigger"], "先斩后奏: the work was done, now undo it."],
+    ["Why is ROLLBACK in an AFTER trigger expensive?", ["The data was already changed and must be changed back", "It locks the whole server", "It deletes the log file", "It recompiles the trigger"], "Act first, ask later: the work was done, now undo it."],
     ["Manager salary must not exceed 30000. The AFTER UPDATE trigger reads which table to check the rule?", ["inserted", "deleted", "sys.triggers", "Staff_backup"], "Check the new version of the rows."],
-    ["You delete a client. Which table is empty inside the trigger?", ["inserted", "deleted", "Both", "Neither"], "删只有旧: only deleted has rows."],
+    ["You delete a client. Which table is empty inside the trigger?", ["inserted", "deleted", "Both", "Neither"], "DELETE has only old: only deleted has rows."],
     ["How many INSTEAD OF triggers for one action on one table?", ["One", "Two", "As many as you like", "None"], "AFTER triggers can be several."]
   ],
   write: ["w-trg1", "w-trg2", "w-trg3"]
@@ -223,13 +223,13 @@ dba: {
     ["A", "Cultural? Got lion dance?"],
     ["M", "People! Departments must share 'their' data, so some resist. [[Unfreeze]], [[transition]], [[refreeze]]."]
   ],
-  kj: { title: "定方向,动手忙", lines: [
-    ["DA 定方向", "DA: strategic planning, sets long-term goals, sets policies and standards"],
-    ["又宽又久长", "DA: broad scope, long-term, managerial, DBMS independent"],
-    ["DBA 动手忙", "DBA: control and supervision, executes plans, enforces policies and standards"],
-    ["又窄又日常", "DBA: narrow scope, short-term daily operations, technical, DBMS specific"],
-    ["DA 画图纸,DBA 铺水管", "DA: conceptual and logical design. DBA: physical design"],
-    ["Teh、Milo、Coffee", "Three aspects: Technological, Managerial, Cultural"]
+  kj: { title: "DA decides, DBA does", lines: [
+    ["DA decides", "DA: strategic planning, sets long-term goals, sets policies and standards"],
+    ["Decides big and long", "DA: broad scope, long-term, managerial, DBMS independent"],
+    ["DBA does", "DBA: control and supervision, executes plans, enforces policies and standards"],
+    ["Does small and daily", "DBA: narrow scope, short-term daily operations, technical, DBMS specific"],
+    ["DA draws the map, DBA lays the pipes", "DA: conceptual and logical design. DBA: physical design"],
+    ["Teh, Milo, Coffee", "Three aspects: Technological, Managerial, Cultural"]
   ], en: "DA sets, DBA enforces." },
   sims: ["dba"],
   quiz: [
@@ -247,7 +247,7 @@ acc: {
   hook: "The guard gives a key card TO you and takes it back FROM you. Some cards have a tail that lets you copy the card for friends.",
   story: [
     ["M", "First the guard checks your face. That's [[authentication]]: are you really you? Then he checks which rooms your card opens. That's [[authorization]]."],
-    ["A", "认人, then 给权."],
+    ["A", "First who you are, then what you may do."],
     ["M", "Access control has three parts: [[users]], [[objects]] and [[privileges]]. The person, the table, the action."],
     ["A", "The exam gives me a table of ticks, right?"],
     ["M", "Yes, the lecturer said it twice. Translate first. Read is [[SELECT]]. Modify is [[UPDATE]]. `GRANT READ` is wrong."],
@@ -257,18 +257,18 @@ acc: {
     ["A", "Jane has every tick. So `GRANT ALL`!"],
     ["M", "Never write [[GRANT ALL]] in this exam. List all four. Taking everything back is fine: `REVOKE ALL PRIVILEGES ON Product FROM John`. You take back [[FROM]] someone."]
   ],
-  kj: { title: "给 TO,收 FROM", lines: [
-    ["给 TO 收 FROM,别写 GRANT ALL", "GRANT … TO user, REVOKE … FROM user, never GRANT ALL (REVOKE ALL PRIVILEGES is fine)"],
-    ["读是 SELECT,改是 UPDATE", "Read = SELECT, Modify = UPDATE"],
-    ["Grant 打了勾,尾巴跟着走", "Grant row ticked: add WITH GRANT OPTION at the end"],
-    ["先认人,后给权", "Authentication checks identity, authorization gives privileges"],
-    ["人、物、权", "Users, objects, privileges: the three concepts of access control"]
+  kj: { title: "Give TO, take FROM", lines: [
+    ["Give TO, take FROM, never GRANT ALL", "GRANT … TO user, REVOKE … FROM user, never GRANT ALL (REVOKE ALL PRIVILEGES is fine)"],
+    ["Read is SELECT, Modify is UPDATE", "Read = SELECT, Modify = UPDATE"],
+    ["Grant has a tick? Add the tail", "Grant row ticked: add WITH GRANT OPTION at the end"],
+    ["First who you are, then what you may do", "Authentication checks identity, authorization gives privileges"],
+    ["Who, which thing, what right", "Users, objects, privileges: the three concepts of access control"]
   ], en: "authentiCation = Check who. authoriZation = Zones you can enter." },
   sims: ["grant"],
   quiz: [
     ["Which statement is right for Ali: Read ticked, Modify ticked, Grant ticked?", ["GRANT SELECT, UPDATE ON Product TO Ali WITH GRANT OPTION;", "GRANT READ, MODIFY ON Product TO Ali;", "GRANT SELECT, UPDATE, GRANT ON Product TO Ali;", "GRANT SELECT, UPDATE ON Product FROM Ali;"], "Translate the verbs, use TO, and add the tail."],
     ["Jane has every box ticked. What does the lecturer want?", ["List SELECT, INSERT, UPDATE, DELETE and add WITH GRANT OPTION", "GRANT ALL ON Product TO Jane", "GRANT ALL PRIVILEGES TO Jane", "GRANT * ON Product TO Jane"], "The lecturer said not to write GRANT ALL in the exam."],
-    ["Take back Ali's read right.", ["REVOKE SELECT ON Product FROM Ali;", "REVOKE SELECT ON Product TO Ali;", "REVOKE READ ON Product FROM Ali;", "DELETE SELECT FROM Ali;"], "收 FROM. His UPDATE right stays."],
+    ["Take back Ali's read right.", ["REVOKE SELECT ON Product FROM Ali;", "REVOKE SELECT ON Product TO Ali;", "REVOKE READ ON Product FROM Ali;", "DELETE SELECT FROM Ali;"], "Take FROM. His UPDATE right stays."],
     ["Entering a password is…", ["Authentication", "Authorization", "Auditing", "Encryption"], "It checks who you are."],
     ["How do you let Jones update only the price column?", ["GRANT UPDATE ON Products (price) TO Jones;", "GRANT price ON Products TO Jones;", "GRANT UPDATE ON price TO Jones;", "GRANT UPDATE TO Jones WHERE price;"], "This is the slide's form. Column-level privileges are allowed."],
     ["A list showing, for one table, what each user can do is…", ["Object-based security", "User-based security", "Role-based backup", "Encryption"], "Start from the object = object-based. Start from the person = user-based."]
@@ -291,21 +291,21 @@ txn: {
     ["A", "How do I answer?"],
     ["M", "[[Identify, elaborate, solve]]. Name it, say what happened at each time, then draw the lock table. Every step has marks."]
   ],
-  kj: { title: "ACID 四句", lines: [
-    ["A 全做或全不做", "Atomicity: indivisible; all operations complete or none do"],
-    ["C 总数前后不错", "Consistency: from one consistent state to another"],
-    ["I 没完不给人看", "Isolation: partial effects are not visible to other transactions"],
-    ["D 断电也不丢落", "Durability: committed effects are permanent"],
-    ["后写盖前写,更新丢了也", "Lost update: a completed update is overwritten by another transaction"],
-    ["读了人未交,一退全白搞", "Uncommitted dependency: it read a value before commit, then the other aborted. Clue: ABORT / ROLLBACK"],
-    ["边加边被改,总数必古怪", "Inconsistent analysis: reads several values while another updates some. Clue: SUM"]
-  ], en: "盖、退、加: painted over, bounced back, adding up." },
+  kj: { title: "All, Correct, Invisible, Done", lines: [
+    ["A: All or nothing", "Atomicity: indivisible; all operations complete or none do"],
+    ["C: Correct before, correct after", "Consistency: from one consistent state to another"],
+    ["I: Invisible until finished", "Isolation: partial effects are not visible to other transactions"],
+    ["D: Done stays done", "Durability: committed effects are permanent"],
+    ["Lost update: painted over", "Lost update: a completed update is overwritten by another transaction"],
+    ["Uncommitted dependency: the cheque bounced", "Uncommitted dependency: it read a value before commit, then the other aborted. Clue: ABORT / ROLLBACK"],
+    ["Inconsistent analysis: coins moved while you count", "Inconsistent analysis: reads several values while another updates some. Clue: SUM"]
+  ], en: "Painted over, bounced back, adding up." },
   sims: ["play", "spot"],
   quiz: [
     ["You see ABORT in one column, and the other transaction already read the value. Which problem?", ["Uncommitted dependency", "Lost update", "Inconsistent analysis", "Deadlock"], "The lecturer's clue: abort or rollback."],
-    ["T6 is adding up balx, baly and balz while T5 moves money between them. Which problem?", ["Inconsistent analysis", "Lost update", "Uncommitted dependency", "Phantom delete"], "边加边被改."],
-    ["Another user checks your balance mid-transfer and can't see the half-done debit. Which property?", ["Isolation", "Atomicity", "Consistency", "Durability"], "没完不给人看."],
-    ["The server crashes one second after 'transfer successful', and the transfer is still there. Which property?", ["Durability", "Isolation", "Atomicity", "Consistency"], "断电也不丢落."],
+    ["T6 is adding up balx, baly and balz while T5 moves money between them. Which problem?", ["Inconsistent analysis", "Lost update", "Uncommitted dependency", "Phantom delete"], "Adding up while someone moves the coins."],
+    ["Another user checks your balance mid-transfer and can't see the half-done debit. Which property?", ["Isolation", "Atomicity", "Consistency", "Durability"], "Invisible until finished."],
+    ["The server crashes one second after 'transfer successful', and the transfer is still there. Which property?", ["Durability", "Isolation", "Atomicity", "Consistency"], "Done stays done."],
     ["Which two ACID properties are the recovery manager's job?", ["Atomicity and durability", "Isolation and consistency", "Atomicity and isolation", "Consistency and durability"], "Undo gives atomicity, redo gives durability."],
     ["balx = 100. T1 withdraws 10, T2 deposits 100. The final value is 90. What should it be?", ["190", "200", "110", "100"], "T1 wrote over T2's 200, so T2's deposit was lost."],
     ["Your exam answer for atomicity is just 'all or nothing'. What do you get?", ["About half a mark", "Full marks", "Zero", "A bonus"], "The lecturer said so on 1 Dec. Write a full sentence and an example."]
@@ -326,17 +326,17 @@ lock: {
     ["M", "It guarantees [[serializability]]. It does not prevent [[deadlock]]: two people each holding what the other wants."],
     ["M", "In the exam, draw the table. The writer takes write_lock. The other one asks, and gets [[WAIT]]. Commit and unlock together. And [[never change the BEGIN times]]."]
   ],
-  kj: { title: "先加后放", lines: [
-    ["S 大家看,X 一人改", "Shared: many can read, no update. Exclusive: one can read and update"],
-    ["S 配 S 才放行,碰到 X 就要等", "Only S with S is compatible. Anything with X waits"],
-    ["先加后放,一放不加", "2PL: growing phase takes locks, shrinking phase releases; after the first unlock, no new locks"],
-    ["先锁后读,对方 WAIT", "Lock table: write_lock before read; the other transaction's lock request waits"],
-    ["交完解锁,BEGIN 不改", "Commit/unlock (or abort/unlock) together; never move the given BEGIN times"]
+  kj: { title: "Grow, then let go", lines: [
+    ["S: share and see. X: only me", "Shared: many can read, no update. Exclusive: one can read and update"],
+    ["S with S, yes. Any X, wait", "Only S with S is compatible. Anything with X waits"],
+    ["Grow, then let go. After one unlock, no new lock", "2PL: growing phase takes locks, shrinking phase releases; after the first unlock, no new locks"],
+    ["Lock before you read, the other one waits", "Lock table: write_lock before read; the other transaction's lock request waits"],
+    ["Commit and unlock together, move BEGIN never", "Commit/unlock (or abort/unlock) together; never move the given BEGIN times"]
   ], en: "2PL stops the three problems, but not deadlock." },
   sims: ["matrix", "fill"],
   quiz: [
     ["T1 holds a shared lock on X. T2 asks for a shared lock on X. Result?", ["Granted", "Wait", "Deadlock", "T1 is aborted"], "Reads don't conflict."],
-    ["T1 holds a shared lock on X. T2 asks for an exclusive lock on X. Result?", ["Wait", "Granted", "T1 loses its lock", "Both become shared"], "碰到 X 就要等. T2 can't write while someone is reading."],
+    ["T1 holds a shared lock on X. T2 asks for an exclusive lock on X. Result?", ["Wait", "Granted", "T1 loses its lock", "Both become shared"], "Any X, wait. T2 can't write while someone is reading."],
     ["In which phase can a transaction acquire locks but not release any?", ["Growing phase", "Shrinking phase", "Commit phase", "Recovery phase"], "Growing = collecting."],
     ["What does 2PL NOT guarantee?", ["Freedom from deadlock", "Serializability", "Prevention of lost update", "Locks before unlocks"], "Two transactions can still wait for each other forever."],
     ["Which is allowed while holding an exclusive lock?", ["Read and update the item", "Read only", "Update only", "Let others read the item"], "Exclusive gives you both, and gives others nothing."],
@@ -359,21 +359,21 @@ rec: {
     ["A", "When does the order matter?"],
     ["M", "Three rules, starred twice in class. Both [[only read]]: no conflict. [[Separate items]]: no conflict. Same item and [[at least one writes]]: order matters."]
   ],
-  kj: { title: "交了重做,没交撤销", lines: [
-    ["已交 REDO", "Committed after the checkpoint: redo (roll forward), for durability"],
-    ["未交 UNDO", "Still active at the crash: undo (roll back), for atomicity"],
-    ["存档之前不用做", "Committed before the checkpoint: nothing to do, already on disk"],
-    ["同读不争", "Rule 1: both only read, order doesn't matter"],
-    ["异物不争", "Rule 2: completely separate items, order doesn't matter"],
-    ["同物有写才争", "Rule 3: same item and at least one writes, order matters"]
+  kj: { title: "Committed REDO, unfinished UNDO", lines: [
+    ["Committed? Redo it", "Committed after the checkpoint: redo (roll forward), for durability"],
+    ["Unfinished? Undo it", "Still active at the crash: undo (roll back), for atomicity"],
+    ["Saved already? Skip it", "Committed before the checkpoint: nothing to do, already on disk"],
+    ["Both read? No fight", "Rule 1: both only read, order doesn't matter"],
+    ["Different things? No fight", "Rule 2: completely separate items, order doesn't matter"],
+    ["Same thing and one writes? Fight", "Rule 3: same item and at least one writes, order matters"]
   ], en: "Backup, Logging, Checkpoint, Recovery manager: the four recovery facilities." },
   sims: ["ckpt"],
   quiz: [
     ["A transaction committed after the last checkpoint, then the system crashed. What now?", ["Redo", "Undo", "Nothing", "Restart from the user"], "Its changes may not have reached the disk."],
     ["A transaction was still running when the system crashed. What now?", ["Undo", "Redo", "Nothing", "Commit it"], "Atomicity: it never finished, so remove its effects."],
     ["What does the before-image in the log file help with?", ["Undo", "Redo", "Locking", "Indexing"], "It holds the old value, so you can put it back."],
-    ["T1 reads X and T2 reads X. Does the order matter?", ["No, both only read", "Yes, same item", "Only if T1 commits first", "Only without a checkpoint"], "同读不争."],
-    ["T1 writes X and T2 writes Y. Does the order matter?", ["No, the items are separate", "Yes, both write", "Yes, unless locked", "Only in a serial schedule"], "异物不争."],
+    ["T1 reads X and T2 reads X. Does the order matter?", ["No, both only read", "Yes, same item", "Only if T1 commits first", "Only without a checkpoint"], "Both read? No fight."],
+    ["T1 writes X and T2 writes Y. Does the order matter?", ["No, the items are separate", "Yes, both write", "Yes, unless locked", "Only in a serial schedule"], "Different things? No fight."],
     ["A nonserial schedule that gives the same result as some serial schedule is…", ["Serializable", "Committed", "Atomic", "Deadlocked"], "Fast like overlapping, safe like one-by-one."],
     ["What happens at a checkpoint?", ["Buffers are force-written to disk and active transactions are recorded", "All transactions are aborted", "The log file is deleted", "All locks become shared"], "Like saving a game."]
   ],
@@ -393,24 +393,24 @@ opt: {
     ["A", "What's the catch?"],
     ["M", "Write your friend's number in three notebooks. Fast to find. But when he changes number, you fix three books, or they disagree. [[Faster reads]], but [[slower updates]], extra storage and risk of [[inconsistency]]."]
   ],
-  kj: { title: "一合二抄一重复,两刀两索引", lines: [
-    ["一合", "Combine 1:1 relationships into one table"],
-    ["二抄", "Duplicate non-key attributes; duplicate FK attributes (in 1:M)"],
-    ["一重复", "Introduce repeating groups (telNo1, telNo2)"],
-    ["横刀切行,竖刀切列带 PK", "Horizontal partition splits rows; vertical partition splits columns and keeps the PK in each part"],
-    ["两索引", "Clustered index (one per table, rows sorted); non-clustered index (many, with pointers)"],
-    ["读得快,改得慢,占地方,怕不对", "Fewer joins so faster reads; slower updates; more storage; risk of inconsistency"]
+  kj: { title: "One, two, one, two, two", lines: [
+    ["One: combine", "Combine 1:1 relationships into one table"],
+    ["Two: copy", "Duplicate non-key attributes; duplicate FK attributes (in 1:M)"],
+    ["One: repeat", "Introduce repeating groups (telNo1, telNo2)"],
+    ["Two cuts: across for rows, down for columns", "Horizontal partition splits rows; vertical partition splits columns and keeps the PK in each part"],
+    ["Two: indexes", "Clustered index (one per table, rows sorted); non-clustered index (many, with pointers)"],
+    ["Fast to read, slow to change, takes space, may disagree", "Fewer joins so faster reads; slower updates; more storage; risk of inconsistency"]
   ], en: "1 + 2 + 1 + 2 + 2 = 8 techniques." },
   sims: ["cut", "tech"],
   quiz: [
     ["How does duplicating a non-key attribute help?", ["It reduces joins", "It reduces redundancy", "It saves storage", "It enforces 3NF"], "Redundancy is the price, not the benefit."],
     ["Partitioning is where tables are combined to reduce joins.", ["False", "True"], "Partitioning splits. You missed this one in the 9 Dec quiz."],
     ["SELECT E.Name, P.* FROM Project P JOIN Employee E … Which column should be duplicated to remove the join?", ["Name in Employee (copied into Project)", "Name in Project", "The project ID", "The employee salary"], "You missed this one too. P.Name is already in Project."],
-    ["Both parts keep the Key column, and the other columns are split. What is it?", ["Vertical partitioning", "Horizontal partitioning", "Clustered index", "Repeating groups"], "竖刀切列带 PK."],
+    ["Both parts keep the Key column, and the other columns are split. What is it?", ["Vertical partitioning", "Horizontal partitioning", "Clustered index", "Repeating groups"], "Cut down for columns, and keep the PK in both parts."],
     ["Configuring the server environment to respond as fast as possible is…", ["DBMS performance tuning", "SQL performance tuning", "Denormalization", "Partitioning"], "SQL tuning is about the query. DBMS tuning is about the server."],
     ["How many clustered indexes can one table have?", ["One", "Two", "Many", "One per column"], "The rows can only be sorted one way."],
     ["With no useful index, the DBMS must do…", ["A full table scan", "A rollback", "A cascade", "A checkpoint"], "It checks every row."],
-    ["Which is a disadvantage of denormalization?", ["Updates are slower because each copy must be changed", "Queries need more joins", "It removes all redundancy", "It cannot be used on large tables"], "改得慢."]
+    ["Which is a disadvantage of denormalization?", ["Updates are slower because each copy must be changed", "Queries need more joins", "It removes all redundancy", "It cannot be used on large tables"], "Slow to change."]
   ],
   write: ["w-den", "w-part", "w-idx"]
 },
@@ -423,23 +423,23 @@ dw: {
     ["M", "[[OLAP]]: A for analysis. Years of [[historical]] data for managers' [[decision making]]. [[Denormalized]] and [[multidimensional]]."],
     ["A", "Mr Inmon has four words, right? I always forget one."],
     ["M", "SIT Now. [[Subject-oriented]]: about sales or customers, not one app. [[Integrated]]: many sources, cleaned to one format. [[Time-variant]]: 5 to 10 years, every key has time. [[Non-volatile]]: loaded, then almost never changed."],
-    ["A", "Or 主集时稳, like 主机时稳, the host machine is always stable!"],
+    ["A", "And if I SIT Now, I remember all four!"],
     ["M", "Even better. Now look up. One [[fact table]] in the middle and [[dimension tables]] one step out: [[star schema]]."],
     ["M", "A dimension that splits again, like Customer then City: [[snowflake]]. Two or more fact tables sharing dimensions: [[fact constellation]]."]
   ],
-  kj: { title: "主集时稳 / SIT Now", lines: [
-    ["主(主题)", "Subject-oriented: organised around subjects such as customer, product, sales"],
-    ["集(集成)", "Integrated: many sources, made consistent"],
-    ["时(时变)", "Time-variant: historical data over many years"],
-    ["稳(稳定)", "Non-volatile: no operational updates, only loading and reading"],
-    ["一层是星,分叉是雪,多个事实连星座", "Star: dimensions one level out. Snowflake: a dimension splits again. Constellation: several fact tables share dimensions"],
-    ["T 是收银 Till,A 是分析 Analysis", "OLTP: daily transactions. OLAP: decision support"]
-  ], en: "SIT Now = Subject, Integrated, Time-variant, Non-volatile." },
+  kj: { title: "SIT Now", lines: [
+    ["S: Subject", "Subject-oriented: organised around subjects such as customer, product, sales"],
+    ["I: Integrated", "Integrated: many sources, made consistent"],
+    ["T: Time-variant", "Time-variant: historical data over many years"],
+    ["N: Non-volatile", "Non-volatile: no operational updates, only loading and reading"],
+    ["Star: one step out. Snowflake: splits again. Two facts: constellation", "Star: dimensions one level out. Snowflake: a dimension splits again. Constellation: several fact tables share dimensions"],
+    ["T for Till, A for Analysis", "OLTP: daily transactions. OLAP: decision support"]
+  ], en: "Star, snowflake, constellation: the more it branches, the more tables you join." },
   sims: ["schema", "olap"],
   quiz: [
     ["Which is NOT a characteristic of data in a warehouse?", ["2-dimensional", "Historical", "Denormalized", "Multidimensional"], "Two-dimensional tables belong to OLTP."],
-    ["Hotel prices from five countries are converted to one currency before loading. Which property?", ["Integrated", "Subject-oriented", "Time-variant", "Non-volatile"], "集: many sources, one format."],
-    ["Customer dimension links to a separate City table. Which schema?", ["Snowflake", "Star", "Fact constellation", "ERD"], "分叉是雪."],
+    ["Hotel prices from five countries are converted to one currency before loading. Which property?", ["Integrated", "Subject-oriented", "Time-variant", "Non-volatile"], "Integrated: many sources, one format."],
+    ["Customer dimension links to a separate City table. Which schema?", ["Snowflake", "Star", "Fact constellation", "ERD"], "Snowflake: it splits again."],
     ["Why does a warehouse not need concurrency control?", ["It is non-volatile: data is loaded and read, not updated", "It has only one user", "It uses 2PL already", "It is always small"], "No operational updates means no conflicts."],
     ["What is in the middle of a star schema?", ["The fact table, with measures and dimension keys", "The time dimension", "The biggest dimension", "The log file"], "For example units_sold and dollars_sold."],
     ["What does OLAP stand for?", ["Online analytical processing", "Online application processing", "Offline analytical processing", "Online archive protocol"], "A for analysis."],

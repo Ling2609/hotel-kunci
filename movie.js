@@ -5,7 +5,7 @@ let movieStop = null, readStop = null;
 const NS = "http://www.w3.org/2000/svg", COL = { p: "#b3124a", t: "#007f86", w: "#ffffff", y: "#ffd12e", d: "#3d0a2a" }, ON = { p: "#fff", t: "#fff", w: "#2b0a1e", y: "#2b0a1e", d: "#fff" };
 const wide = s => [...s].reduce((a, c) => a + (c > "\u2e7f" ? 1 : /[A-Z@]/.test(c) ? .68 : /[ilj.,'()|:;! ]/.test(c) ? .31 : .56), 0);
 /* "a | b | c" makes columns: cols says where each one starts */
-const lines = (t, z, x = 0, cols) => { if (cols && String(t).includes("|")) return String(t).split("|").map((c, i) => `<tspan x="${+x + cols[i]}" y="${(z * .35).toFixed(1)}">${esc(c.trim())}</tspan>`).join(""); const L = String(t).split("\n"); return L.map((l, i) => `<tspan x="${x}" y="${((i - (L.length - 1) / 2) * z * 1.25 + z * .35).toFixed(1)}">${esc(l).replace(/ {2}/g, "\u00a0 ")}</tspan>`).join(""); };
+const lines = (t, z, x = 0, cols) => { if (cols && String(t).includes("|")) return String(t).split("|").map((c, i) => `<tspan x="${+x + cols[i]}" y="${(z * .35).toFixed(1)}">${esc(c.trim())}</tspan>`).join(""); const L = tr(String(t)).split("\n"); return L.map((l, i) => `<tspan x="${x}" y="${((i - (L.length - 1) / 2) * z * 1.25 + z * .35).toFixed(1)}">${esc(l).replace(/ {2}/g, "\u00a0 ")}</tspan>`).join(""); };
 const text = (t, z, c, x = 0, anchor = "middle", cols) => `<text class="tx" data-z="${z}" data-x="${x}" data-cols="${cols || ""}" font-size="${z}" text-anchor="${anchor}" fill="${c}">${lines(t, z, x, cols)}</text>`;
 const rect = (w, h, c, r = 10, x = -w / 2, y = -h / 2) => `<rect class="m" x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${COL[c]}" stroke="#3d0a2a" stroke-width="3"/>`;
 const DRAW = {
@@ -16,7 +16,7 @@ const DRAW = {
   circ: a => `<circle class="m" r="24" fill="#fff" stroke="#3d0a2a" stroke-width="4"/>` + text(a.t, 30, COL.d),
   bar: a => `<rect class="m" y="-11" width="${a.w}" height="22" rx="5" fill="${COL[a.c]}"/>` + text(a.t, 22, COL.d, -20),
   cell: a => rect(172, 82, a.c, 4) + text(a.t, 22, ON[a.c]),
-  rh: a => { const L = a.t.split("\n"), w = Math.min(660, Math.max(...L.map(wide)) * 34 + 60); return rect(w, L.length * 54 + 36, "w", 16) + `<text class="tx zhs" font-size="32" text-anchor="middle" fill="#b3124a">${L.map((l, i) => `<tspan x="0" y="${(i - (L.length - 1) / 2) * 54 + 11}">${esc(l)}</tspan>`).join("")}</text>`; },
+  rh: a => { const L = a.t.split("\n").map(tr), m = Math.max(...L.map(wide)), z = Math.min(32, 520 / m), w = m * z + 70; return rect(w, L.length * 54 + 36, "w", 16) + `<text class="tx zhs" font-size="${z}" text-anchor="middle" fill="#b3124a">${L.map((l, i) => `<tspan x="0" y="${(i - (L.length - 1) / 2) * 54 + 11}">${esc(l)}</tspan>`).join("")}</text>`; },
   tab: a => `<rect x="${-a.w / 2}" y="0" width="${a.w}" height="${36 + a.rows.length * 35}" fill="#fff" stroke="#3d0a2a" stroke-width="3"/><rect x="${-a.w / 2}" y="0" width="${a.w}" height="36" fill="${COL[a.c]}"/><g transform="translate(0 18)">${a.t.includes("|") ? text(a.t, 22, "#fff", -a.w / 2 + 14, "start", a.cols) : text(a.t, 22, "#fff")}</g>` + a.rows.map((r, i) => `<g data-id="${a.id}:${i}"><g transform="translate(0 ${53.5 + i * 35})"><rect class="m" x="${-a.w / 2 + 2}" y="-16.5" width="${a.w - 4}" height="33" fill="#fff"/>${text(r, 21, "#2b0a1e", -a.w / 2 + 14, "start", a.cols)}</g></g>`).join(""),
   line: a => { const L = Math.atan2(a.d - a.b, a.c2 - a.a) * 180 / Math.PI; return `<path class="${a.dash ? "" : "ln"}" pathLength="1" d="M${a.a} ${a.b}L${a.c2} ${a.d}" stroke="${COL[a.c]}" stroke-width="5" fill="none" ${a.dash ? 'stroke-dasharray=".04 .03"' : ""}/>${a.arr ? `<path d="M2 0l-17-11v22z" fill="${COL[a.c]}" transform="translate(${a.c2} ${a.d}) rotate(${L})"/>` : ""}`; },
   key: a => `<circle cx="-24" r="15" fill="#ffd12e" stroke="#3d0a2a" stroke-width="4"/><circle cx="-24" r="5" fill="#3d0a2a"/><path d="M-9 0h40M20 0v12M30 0v12" stroke="#3d0a2a" stroke-width="7" fill="none"/>` + `<g transform="translate(4 30)">${text(a.t, 22, COL.d)}</g>`,
@@ -29,7 +29,7 @@ const DRAW = {
   bolt: () => `<path d="M12-52-28 8H-4l-8 44L30-12H6z" fill="#ffd12e" stroke="#3d0a2a" stroke-width="4" stroke-linejoin="round"/>`,
   fan: () => `<g fill="#007f86" stroke="#3d0a2a" stroke-width="3"><path d="M0 0Q-50-34-88-6q38 26 88 6z"/><path d="M0 0Q50 34 88 6 50-20 0 0z"/><path d="M0 0Q-34 40-6 60 20 36 0 0z"/></g><circle r="11" fill="#b3124a" stroke="#3d0a2a" stroke-width="3"/>`,
   light: () => `<path d="M-40 0-150 330h300L40 0z" fill="#fff" opacity=".7"/><path d="M-46-14h92v16q-46 18-92 0z" fill="#3d0a2a"/>`,
-  wall: () => `<path d="M-14 46v-60q0-9 8-9t8 9v-14q0-9 8-9t8 9v12q0-9 8-9t8 9v14q0-8 7-8t7 8v26q0 24-24 24z" fill="#f0b98d" stroke="#3d0a2a" stroke-width="3" transform="translate(-10 0) scale(1.25)"/><g transform="translate(6 -76)">${text("截胡!", 28, COL.p)}</g>`
+  wall: () => `<path d="M-14 46v-60q0-9 8-9t8 9v-14q0-9 8-9t8 9v12q0-9 8-9t8 9v14q0-8 7-8t7 8v26q0 24-24 24z" fill="#f0b98d" stroke="#3d0a2a" stroke-width="3" transform="translate(-10 0) scale(1.25)"/><g transform="translate(6 -76)">${text("Snatched!", 28, COL.p)}</g>`
 };
 const MEI = `<g class="chr" data-c="M" transform="translate(64 450)"><path d="M-54 0q-6-92 54-96 60 4 54 96z" fill="#f08a7c" stroke="#3d0a2a" stroke-width="3"/><path d="M-16-95 0-76l16-19z" fill="#fff"/><g class="hd"><path d="M-43-94q-8-92 43-92t43 92z" fill="#33212e"/><ellipse cy="-128" rx="31" ry="35" fill="#fbd7bb"/><path d="M-33-136q4-32 33-32t33 32q-34-18-66 0z" fill="#33212e"/><g fill="none" stroke="#33212e" stroke-width="3"><circle cx="-13" cy="-127" r="10"/><circle cx="13" cy="-127" r="10"/><path d="M-3-127h6"/></g><g class="eyes" fill="#33212e"><circle cx="-13" cy="-127" r="4"/><circle cx="13" cy="-127" r="4"/></g><ellipse class="mo" cy="-107" rx="7" ry="4" fill="#9c2b3f"/></g></g>`;
 const AINA = `<g class="chr" data-c="A" transform="translate(736 450)"><path d="M-54 0q-6-88 54-92 60 4 54 92z" fill="#35417f" stroke="#3d0a2a" stroke-width="3"/><g class="hd"><path d="M-46-62q-6-122 46-122t46 122q-46 34-92 0z" fill="#a48fd6" stroke="#3d0a2a" stroke-width="3"/><ellipse cy="-126" rx="28" ry="33" fill="#c08d64"/><path d="M-30-130q2-34 30-34t30 34q-30-22-60 0z" fill="#8a73c4"/><g class="eyes" fill="#33212e"><circle cx="-11" cy="-123" r="4"/><circle cx="11" cy="-123" r="4"/></g><ellipse class="mo" cy="-105" rx="7" ry="4" fill="#7e2a34"/></g></g>`;
@@ -46,7 +46,7 @@ const ORDERK = ["light", "line", "fan"];
 function paint(svg, M, n) {
   if (svg.movie !== M) {
     svg.movie = M; const ids = Object.keys(M.a).sort((a, b) => (ORDERK.includes(M.a[b].k) ? 1 : 0) - (ORDERK.includes(M.a[a].k) ? 1 : 0));
-    svg.innerHTML = `<path d="M-900 392h2600v900H-900z" fill="#e58a5a"/><path d="M-900 388h2600v7H-900z" fill="#3d0a2a"/>` + ids.map(id => `<g data-id="${id}">${DRAW[M.a[id].k]({ ...M.a[id], id })}</g>`).join("") + MEI + AINA;
+    svg.innerHTML = `<path d="M-900 392h2600v900H-900z" fill="#e58a5a"/><path d="M-900 388h2600v7H-900z" fill="#3d0a2a"/>` + ids.map(id => `<g data-id="${id}">${DRAW[M.a[id].k]({ ...M.a[id], t: tr(M.a[id].t), id })}</g>`).join("") + MEI + AINA;
     svg.dataset.fresh = 1; svg.now = {};
   }
   const st = stateAt(M, n), old = svg.now;
@@ -64,7 +64,7 @@ function paint(svg, M, n) {
 const later = ms => new Promise(r => setTimeout(r, ms));
 /* say one line with the browser's voice; true if it was really spoken to the end */
 async function speak(line, who, rate, alive) {
-  const zh = who === "Z";
+  const zh = who === "Z" && isHan(line);
   if (!("speechSynthesis" in window)) return false;
   return new Promise(res => {
     const u = new SpeechSynthesisUtterance(line), vs = speechSynthesis.getVoices().filter(v => v.lang.toLowerCase().startsWith(zh ? "zh" : "en")); let begun = false, over = false;
@@ -82,7 +82,7 @@ function moviePlayer(box, ids) {
   box.className = "player"; box.tabIndex = 0; box.setAttribute("role", "group"); box.setAttribute("aria-label", "Animated lesson");
   box.innerHTML = `<p class="kw"></p><div class="scr"><svg viewBox="0 0 800 450" role="img" aria-label="Animation. The words are in the caption below."></svg><button class="bigp">Play the lesson</button></div><p class="cap" aria-live="off"><b></b><span></span></p><input class="sk" type="range" min="0" max="${total - 1}" value="0" aria-label="Step"><div class="row ctl"><button class="go pl">Play</button><button class="bk">Back</button><button class="nx">Next</button><label class="note">Speed <select class="sp"><option value=".8">Slow</option><option value="1" selected>Normal</option><option value="1.3">Fast</option></select></label><button class="sn" aria-pressed="true">Voice on</button><button class="fs">Full screen</button><span class="note ps"></span></div>`;
   const q = s => box.querySelector(s), svg = q("svg"); let i = 0, on = false, gen = 0, sound = true;
-  const draw = () => { const [m, b] = at[i], M = MOVIES[ids[m]], B = M.b[b]; paint(svg, M, b); q(".kw").textContent = B[2]; q(".cap b").textContent = B[0] === "A" ? "Aina" : "Mei"; q(".cap span").textContent = B[1]; q(".sk").value = i; q(".sk").setAttribute("aria-valuetext", `${ROOMS[ids[m]].t}, step ${b + 1}`); q(".ps").textContent = `${ids.length > 1 ? ROOMS[ids[m]].t + ", " : ""}${b + 1} of ${M.b.length}`; q(".bk").disabled = !i; q(".nx").disabled = i === total - 1; box.dispatchEvent(new CustomEvent("chapter", { detail: m })); };
+  const draw = () => { const [m, b] = at[i], M = MOVIES[ids[m]], B = M.b[b]; paint(svg, M, b); q(".kw").textContent = tr(B[2]); q(".cap b").textContent = B[0] === "A" ? "Aina" : "Mei"; q(".cap span").textContent = tr(B[1]); q(".sk").value = i; q(".sk").setAttribute("aria-valuetext", `${ROOMS[ids[m]].t}, step ${b + 1}`); q(".ps").textContent = `${ids.length > 1 ? ROOMS[ids[m]].t + ", " : ""}${b + 1} of ${M.b.length}`; q(".bk").disabled = !i; q(".nx").disabled = i === total - 1; box.dispatchEvent(new CustomEvent("chapter", { detail: m })); };
   const label = () => { q(".pl").textContent = on ? "Pause" : i === total - 1 ? "Play again" : "Play"; q(".bigp").hidden = on || i > 0; box.classList.toggle("on", on); };
   const stop = () => { gen++; if (on) quiet(); on = false; label(); };
   async function run() {
@@ -92,14 +92,14 @@ function moviePlayer(box, ids) {
       if (sound && VOICE.tts && !mute) {
         draw(); const [m, b] = at[i], first = i, bs = MOVIES[ids[m]].b.slice(b);
         const off = VOICE.tts.onLine(e => { if (alive() && e.id != null) { i = +e.id; draw(); label(); } });
-        try { await VOICE.tts.speak(bs.map((B, k) => ({ id: String(first + k), text: B[1], voice: B[0] === "A" ? "airy" : "buttery", language: B[0] === "Z" ? "zh" : "en", gapBeforeMs: 350 })), { rate: +q(".sp").value }); }
+        try { await VOICE.tts.speak(bs.map((B, k) => ({ id: String(first + k), text: tr(B[1]), voice: B[0] === "A" ? "airy" : "buttery", language: B[0] === "Z" && LANG.zh ? "zh" : "en", gapBeforeMs: 350 })), { rate: +q(".sp").value }); }
         catch (e) { off(); if (!alive()) return; if (e.code === "stopped") { stop(); return; } mute = true; continue; }
         off(); if (!alive()) return; i = first + bs.length - 1; await later(500); if (!alive()) return;
         if (i === total - 1) { stop(); return; } i++; continue;
       }
       draw(); const B = MOVIES[ids[at[i][0]]].b[at[i][1]], rate = +q(".sp").value; await later(80); if (!alive()) return;
-      const t0 = Date.now(), ok = sound && !VOICE.tts && await speak(B[1], B[0], rate, alive); if (!alive()) return;
-      const need = B[0] === "Z" ? 1500 + B[1].length * 230 : 900 + B[1].split(" ").length * 370; if (!ok) await later(Math.max(300, need / rate - (Date.now() - t0))); else await later(350); if (!alive()) return;
+      const t0 = Date.now(), ok = sound && !VOICE.tts && await speak(tr(B[1]), B[0], rate, alive); if (!alive()) return;
+      const need = B[0] === "Z" && LANG.zh ? 1500 + tr(B[1]).length * 230 : 900 + B[1].split(" ").length * 370; if (!ok) await later(Math.max(300, need / rate - (Date.now() - t0))); else await later(350); if (!alive()) return;
       if (i === total - 1) { stop(); return; } i++;
     }
   }

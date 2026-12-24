@@ -21,7 +21,7 @@ p{margin:0 0 12px;max-width:68ch}
 a{color:var(--rasp)}
 .bar{display:flex;align-items:center;gap:16px;background:#3d0a2a;color:#fff;padding:0 max(16px,5vw);position:sticky;top:0;z-index:5}
 .bar a{color:#fff;text-decoration:none}.logo{font:700 20px var(--disp);flex:none}
-.bar nav{display:flex;gap:2px;flex:1}#look{flex:none;min-height:44px;margin:5px 0;padding:8px 12px;font-size:14px;background:transparent;color:#fff;border-color:#a5708d}#look:hover{border-color:#ffd12e}.bar nav a{padding:14px 11px;font-weight:600;font-size:15px;border-bottom:3px solid transparent}.bar nav a.on{border-color:#ffd12e}
+.bar nav{display:flex;gap:2px;flex:1}#look,#lang{flex:none;min-height:44px;margin:5px 0;padding:8px 12px;font-size:14px;background:transparent;color:#fff;border-color:#a5708d}#look:hover,#lang:hover{border-color:#ffd12e}.bar nav a{padding:14px 11px;font-weight:600;font-size:15px;border-bottom:3px solid transparent}.bar nav a.on{border-color:#ffd12e}
 :focus-visible{outline:3px solid var(--teal);outline-offset:2px}.bar :focus-visible{outline-color:#ffd12e;outline-offset:-3px}
 button,.btn{font:600 16px/1.2 Figtree,system-ui,sans-serif;min-height:44px;padding:10px 16px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;text-align:start}
 button:hover,.btn:hover{border-color:var(--rasp)}
@@ -62,9 +62,9 @@ mark{background:var(--mark);color:inherit;padding:0 2px;border-radius:4px;font-w
 .cloze mark{color:transparent;cursor:pointer;background:var(--soft)}.cloze mark.show{color:inherit;background:var(--mark)}
 .kj{display:grid;gap:8px;margin:18px 0;padding:0;list-style:none}
 .kj button{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:6px 24px;width:100%;align-items:center;background:var(--bg);padding:12px 18px}
-.kj .zh{font:700 clamp(18px,2vw,22px)/1.4 var(--read)}.kj .en{font-weight:400}
+.kj .zh{font:700 clamp(18px,2vw,22px)/1.35 Figtree,"Segoe UI",system-ui,sans-serif}.kj .zh:lang(zh){font-family:var(--read)}.kj .en{font-weight:400}
 .kj.hide .en:not(.show){color:transparent;background:var(--line);border-radius:6px}
-.kjt{font:400 clamp(30px,4.4vw,46px)/1.15 var(--zh);margin:0}
+.kjt{font:700 clamp(28px,4vw,42px)/1.12 var(--disp);margin:0}.kjt:lang(zh){font:400 clamp(30px,4.4vw,46px)/1.15 var(--zh)}
 .sim{margin-top:20px}.sim+.sim{border-top:2px solid var(--line);padding-top:26px;margin-top:32px}
 .sim>p{margin-top:6px}
 .out{min-height:28px;margin-top:12px;font-weight:600;max-width:72ch}.ok{color:var(--good)}.no{color:var(--bad)}
@@ -99,7 +99,7 @@ svg.dia text{font:600 14px Figtree,sans-serif;fill:var(--ink)}
 @media(max-width:760px){.sky .in,.rhead .in{grid-template-columns:minmax(0,1fr)}.sky .intro{padding-bottom:0}.rhead svg{max-height:200px}.kj button,.ev a{grid-template-columns:minmax(0,1fr)}.bar{gap:4px 10px;flex-wrap:wrap;padding-right:16px}.bar .logo{flex:1}.bar nav{order:3;flex:1 0 100%;margin:0 -11px}.bar nav a{padding:10px 11px}.rm{font-size:13px}.hotel{padding:0 6px}.fl{gap:6px}.rm svg{height:62px}th,td{padding:6px 7px}table{font-size:14px}}
 @media(prefers-reduced-motion:no-preference){.rm svg{transition:transform .15s}.rm:hover svg{transform:translateY(-2px)}}
 .pairs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:26px 34px;margin-top:14px;align-items:start}
-.pair table{table-layout:fixed;background:var(--bg)}.pair p{margin:8px 0 0}.pz{font:700 19px/1.4 var(--read)}.pair .pz{margin:0 0 6px}
+.pair table{table-layout:fixed;background:var(--bg)}.pair p{margin:8px 0 0}.pz{font:700 19px/1.35 Figtree,"Segoe UI",system-ui,sans-serif}.pz:lang(zh){font-family:var(--read)}.pair .pz{margin:0 0 6px}
 .pair td{vertical-align:middle}.pb{border:0;background:none;padding:4px 0;width:100%;font-weight:400;font-size:15px;min-height:32px}
 .pairs.hide .pb:not(.show),.hide .pairs .pb:not(.show){color:transparent;background:var(--line);border-radius:6px}
 .qz .out:empty,.sim .out:empty{min-height:0;margin:0}.sim .nx{margin-top:12px}
@@ -126,3 +126,4 @@ details{margin-top:16px;max-width:760px}summary{cursor:pointer;font-weight:700;p
 .chr .hd{transform-box:fill-box;transform-origin:50% 90%;transition:transform .4s}.chr .eyes,.chr .mo{transform-box:fill-box;transform-origin:center}.chr .eyes{animation:bl 4.4s infinite}.chr[data-c=A] .eyes{animation-delay:1.7s}
 .chr.talk .hd{transform:rotate(4deg)}.chr[data-c=A].talk .hd{transform:rotate(-4deg)}.player.on .talk .mo{animation:mo .34s infinite alternate}.chg .tx{animation:chg .5s}
 @keyframes bl{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}@keyframes mo{to{transform:scaleY(2.1)}}@keyframes chg{0%{opacity:.1}}}
+@media(max-width:900px){html{scroll-padding-top:112px}}

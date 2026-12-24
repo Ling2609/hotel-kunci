@@ -1,6 +1,6 @@
 # Hotel Kunci: Advanced Database revision
 
-A hotel where each of the 13 rooms is one exam topic: a short animated lesson, a story, a 口诀, keyword pairs, something to play with, a quick check and essay practice. There are also flashcards, a mixed drill and three practice papers.
+A hotel where each of the 13 rooms is one exam topic: a short animated lesson, a story, memory lines, keyword pairs, something to play with, a quick check and essay practice. There are also flashcards, a mixed drill and three practice papers.
 
 ## Run it
 
@@ -21,7 +21,8 @@ You need the internet only for the fonts. Without it, the page uses your compute
 |---|---|
 | `index.html` | The page and the top menu |
 | `style.css` | Colours and layout |
-| `rooms.js` | Stories, 口诀 and quick questions |
+| `rooms.js` | Stories, memory lines and quick questions |
+| `chinese.js` | The Chinese 口诀 for each English line |
 | `scenes.js` | What happens and what is said in the animated lessons |
 | `movie.js` | The animation player |
 | `pairs.js` | Keyword pairs |
@@ -39,6 +40,8 @@ To change a question, edit `rooms.js`. In every quick question the **first** opt
 - To change what Mei or Aina says, edit the line in `scenes.js`.
 - Reading aloud uses the browser's built-in voice.
 - "Ask Claude to mark it" works only in the claude.ai version, so the button is hidden here. "Check key points" and the model answers still work.
+- Memory lines are in English. The **中文** button at the top switches them to the Chinese 口诀, and **English** switches back. The browser remembers your choice.
+- If you change an English memory line, change its left side in `chinese.js` too.
 - The button at the top right switches between light and dark mode. The page starts in light mode.
 - Progress and typed answers are saved only in the browser you use. To move them, open the hotel page, copy the progress code at the bottom and load it on the other device.
 - The marks and the practice paper layout are guesses, not official.
