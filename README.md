@@ -1,6 +1,6 @@
 # Hotel Kunci: Advanced Database revision
 
-A hotel where each of the 13 rooms is one exam topic: a story, a 口诀, keyword pairs, something to play with, a quick check and essay practice.
+A hotel where each of the 13 rooms is one exam topic: a short animated lesson, a story, a 口诀, keyword pairs, something to play with, a quick check and essay practice. There are also flashcards, a mixed drill and three practice papers.
 
 ## Run it
 
@@ -22,6 +22,8 @@ You need the internet only for the fonts. Without it, the page uses your compute
 | `index.html` | The page and the top menu |
 | `style.css` | Colours and layout |
 | `rooms.js` | Stories, 口诀 and quick questions |
+| `scenes.js` | What happens and what is said in the animated lessons |
+| `movie.js` | The animation player |
 | `pairs.js` | Keyword pairs |
 | `practice.js` | Essay questions, model answers, exam patterns, practice papers and game data |
 | `play.js` | The games |
@@ -32,7 +34,11 @@ To change a question, edit `rooms.js`. In every quick question the **first** opt
 
 ## Good to know
 
+- The animated lessons run in the page itself, so there are no video files. All 13 take about 15 minutes. **Watch** in the top menu plays them in a row.
+- In a lesson, click the picture first, then use Space to play or pause and the arrow keys to step.
+- To change what Mei or Aina says, edit the line in `scenes.js`.
 - Reading aloud uses the browser's built-in voice.
 - "Ask Claude to mark it" works only in the claude.ai version, so the button is hidden here. "Check key points" and the model answers still work.
-- Progress and typed answers are saved only in the browser you use.
+- The button at the top right switches between light and dark mode. The page starts in light mode.
+- Progress and typed answers are saved only in the browser you use. To move them, open the hotel page, copy the progress code at the bottom and load it on the other device.
 - The marks and the practice paper layout are guesses, not official.
